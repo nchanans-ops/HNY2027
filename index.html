@@ -2,6 +2,25 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+(function(){
+  var CARD_VERSION = '2026-12-29-r1';
+  try {
+    var seen = localStorage.getItem('hny2027_version');
+    if (seen !== CARD_VERSION) {
+      localStorage.setItem('hny2027_version', CARD_VERSION);
+      if (seen !== null) {
+        var url = new URL(location.href);
+        url.searchParams.set('v', CARD_VERSION);
+        location.replace(url.toString());
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffbf3">
 <meta name="description" content="การ์ดปีใหม่ 2027 แบบกดถัดไปได้ กับชิวาวาสองตัว 4 ท่าทางใหม่ทุกหน้า">
