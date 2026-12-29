@@ -335,7 +335,7 @@ main{width:100vw;height:100%;height:100dvh;display:grid;place-items:center;gap:0
 }
 .book:has(.finale.active) > .inline-navigation {
   top:auto !important;
-  bottom:var(--final-nav-bottom) !important;
+  display:none !important;
 }
 .book .finale .dog{
   bottom:calc(var(--final-nav-bottom) + 57px) !important;
@@ -835,11 +835,11 @@ main{width:100vw;height:100%;height:100dvh;display:grid;place-items:center;gap:0
   pages.forEach((page,i)=>{const active=i===index;page.classList.toggle('active',active);page.setAttribute('aria-hidden',String(!active));});
   dots.forEach((d,i)=>d.classList.toggle('on',i===index));
   prev.disabled=index===0;
-  next.textContent=index===pages.length-1?'เริ่มใหม่ ↻':'ถัดไป →';
+  next.style.display=index===pages.length-1?'none':'';
   status.textContent=`0${index+1} / 06 • ${index===3?'แตะซองคำอวยพรเพื่อเปิด':index===pages.length-1?'พร้อมส่งความสุขแล้ว!':'ปัดซ้าย-ขวาได้'}`;
  };
  prev.addEventListener('click',()=>setPage(index-1));
- next.addEventListener('click',()=>setPage(index===pages.length-1?0:index+1));
+ next.addEventListener('click',()=>setPage(index+1));
  document.addEventListener('keydown',(e)=>{if(e.target instanceof HTMLInputElement)return;if(e.key==='ArrowRight'){setPage(Math.min(pages.length-1,index+1))}if(e.key==='ArrowLeft'){setPage(Math.max(0,index-1))}});
  let startX=0,startY=0;
  book.addEventListener('touchstart',(e)=>{startX=e.changedTouches[0].screenX;startY=e.changedTouches[0].screenY},{passive:true});
