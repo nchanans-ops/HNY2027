@@ -1047,6 +1047,17 @@ function music(){
 }
 function wake(){if(!on())return;init();ctx.resume();musicTimer||=setInterval(music,150)}
 ['pointerdown','touchend','keydown'].forEach(k=>document.addEventListener(k,wake,true));
+// try to play as soon as the page opens; if the browser blocks it, ask for one tap
+wake();
+setTimeout(()=>{
+ if(ctx.state==='running')return;
+ const gate=document.createElement('button');gate.type='button';
+ gate.textContent='♡ แตะเพื่อเปิด ♡';
+ gate.style.cssText='position:fixed;inset:0;z-index:99999;width:100%;height:100%;border:0;background:rgba(255,240,244,.96);color:#c2476b;font:700 26px/1.5 system-ui,sans-serif;cursor:pointer';
+ gate.addEventListener('click',()=>gate.remove());
+ ctx.addEventListener('statechange',()=>{if(ctx.state==='running'&&!navigator.userActivation?.hasBeenActive)gate.remove()});
+ document.body.appendChild(gate);
+},300);
 document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend():on()&&ctx.resume()});
 let gifts=0;
 document.addEventListener('click',e=>{
